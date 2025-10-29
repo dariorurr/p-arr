@@ -1,0 +1,504 @@
+name: Autograding Tests
+'on':
+- push
+- repository_dispatch
+permissions:
+  checks: write
+  actions: read
+  contents: read
+jobs:
+  pruebas-aplicadas-a-la-practica:
+    runs-on:
+      group: PRG1
+    if: github.actor != 'github-classroom[bot]'
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v4
+
+    # -----------------------------
+    # APARTADO 030101
+    # -----------------------------
+
+    # -----------------------------
+    # EJERCICIO 01
+    # -----------------------------
+    - name: Apartado030101 - Ejercicio01 - Output
+      id: apartado030101-ejercicio01-output
+      uses: classroom-resources/autograding-io-grader@v1
+      with:
+        test-name: Apartado030101 - Ejercicio01 - Output
+        setup-command: ''
+        max-score: 1
+        command: ant
+        input: |-
+          030101
+          01
+        expected-output: ".*_matrizCadenas\\[0\\] => null.*"
+        comparison-method: regex
+        timeout: 1
+
+    - name: Apartado030101 - Ejercicio01 - Code
+      id: apartado030101-ejercicio01-code
+      uses: classroom-resources/autograding-command-grader@v1
+      with:
+        test-name: Apartado030101 - Ejercicio01 - Code
+        setup-command: ''
+        max-score: 1
+        command: |
+          awk '/ejercicio01/','/}/' src/es/unileon/prg/tema7/Apartado030101.java | grep -E '^\s*_matrizCadenas\s*=\s*new\s+String\s*\[\s*1\s*\]\s*;' | grep -v 'String\[\]'
+        timeout: 1
+
+    # -----------------------------
+    # EJERCICIO 02
+    # -----------------------------
+    - name: Apartado030101 - Ejercicio02 - Output
+      id: apartado030101-ejercicio02-output
+      uses: classroom-resources/autograding-io-grader@v1
+      with:
+        test-name: Apartado030101 - Ejercicio02 - Output
+        setup-command: ''
+        max-score: 1
+        command: ant
+        input: |-
+          030101
+          02
+        expected-output: ".*_matrizCadenas\\[0\\] => Hola\n.*_matrizCadenas\\[1\\] => null\n.*_matrizCadenas\\[2\\] => null\n.*_matrizCadenas\\[3\\] => null\n.*"
+        comparison-method: regex
+        timeout: 1
+
+    - name: Apartado030101 - Ejercicio02 - Code
+      id: apartado030101-ejercicio02-code
+      uses: classroom-resources/autograding-command-grader@v1
+      with:
+        test-name: Apartado030101 - Ejercicio02 - Code
+        setup-command: ''
+        max-score: 1
+        command: |
+          awk '/ejercicio02/','/}/' src/es/unileon/prg/tema7/Apartado030101.java | grep '_matrizCadenas' | grep -v 'String '
+        timeout: 1
+
+    # -----------------------------
+    # EJERCICIO 03
+    # -----------------------------
+    - name: Apartado030101 - Ejercicio03 - Output
+      id: apartado030101-ejercicio03-output
+      uses: classroom-resources/autograding-io-grader@v1
+      with:
+        test-name: Apartado030101 - Ejercicio03 - Output
+        setup-command: ''
+        max-score: 1
+        command: ant
+        input: |-
+          030101
+          03
+        expected-output: ".*_otraMatriz\\[0\\] =>Practica \\n.*_otraMatriz\\[1\\] =>de \\n.*_otraMatriz\\[2\\] =>matrices.*"
+        comparison-method: regex
+        timeout: 1
+
+    - name: Apartado030101 - Ejercicio03 - Code
+      id: apartado030101-ejercicio03-code
+      uses: classroom-resources/autograding-command-grader@v1
+      with:
+        test-name: Apartado030101 - Ejercicio03 - Code
+        setup-command: ''
+        max-score: 1
+        command: |
+          awk '/ejercicio03/','/}/' src/es/unileon/prg/tema7/Apartado030101.java | grep -E 'String\s*\[\]\s*temporal'
+        timeout: 1
+
+    # -----------------------------
+    # EJERCICIO 04
+    # -----------------------------
+    - name: Apartado030101 - Ejercicio04 - Output
+      id: apartado030101-ejercicio04-output
+      uses: classroom-resources/autograding-io-grader@v1
+      with:
+        test-name: Apartado030101 - Ejercicio04 - Output
+        setup-command: ''
+        max-score: 1
+        command: ant
+        input: |-
+          030101
+          04
+        expected-output: ".*_tablaCadenas\\[0\\] => \\[Ljava\\.lang\\.String;.*\n.*_tablaCadenas\\[1\\] => \\[Ljava\\.lang\\.String;.*\n.*_tablaCadenas\\[2\\] => null.*"
+        comparison-method: regex
+        timeout: 1
+
+    - name: Apartado030101 - Ejercicio04 - Code
+      id: apartado030101-ejercicio04-code
+      uses: classroom-resources/autograding-command-grader@v1
+      with:
+        test-name: Apartado030101 - Ejercicio04 - Code
+        setup-command: ''
+        max-score: 1
+        command: |
+          awk '/ejercicio04/','/}/' src/es/unileon/prg/tema7/Apartado030101.java | grep '_tablaCadenas' | grep -v 'String '
+        timeout: 1
+
+    # -----------------------------
+    # EJERCICIO 05
+    # -----------------------------
+    - name: Apartado030101 - Ejercicio05 - Output
+      id: apartado030101-ejercicio05-output
+      uses: classroom-resources/autograding-io-grader@v1
+      with:
+        test-name: Apartado030101 - Ejercicio05 - Output
+        setup-command: ''
+        max-score: 1
+        command: ant
+        input: |-
+          030101
+          05
+        expected-output: ".*_tablaCadenas\\[0\\]\\[0\\] => Adios\n.*_tablaCadenas\\[0\\]\\[1\\] => null\n.*_tablaCadenas\\[1\\]\\[0\\] => Prueba\n.*_tablaCadenas\\[1\\]\\[1\\] => de \\n.*_tablaCadenas\\[1\\]\\[2\\] => matrices.*"
+        comparison-method: regex
+        timeout: 1
+
+    - name: Apartado030101 - Ejercicio05 - Code
+      id: apartado030101-ejercicio05-code
+      uses: classroom-resources/autograding-command-grader@v1
+      with:
+        test-name: Apartado030101 - Ejercicio05 - Code
+        setup-command: ''
+        max-score: 1
+        command: |
+          awk '/ejercicio05/','/}/' src/es/unileon/prg/tema7/Apartado030101.java | grep -E '_matrizCadenas|_otraMatriz' | grep -v 'String '
+        timeout: 1
+
+    # -----------------------------
+    # APARTADO 030102
+    # -----------------------------
+
+    # -----------------------------
+    # EJERCICIO 01
+    # -----------------------------
+    - name: Apartado030102 - Ejercicio01 - Code
+      id: apartado030102-ejercicio01-code
+      uses: classroom-resources/autograding-command-grader@v1
+      with:
+        test-name: Apartado030102 - Ejercicio01 - Code
+        setup-command: ''
+        max-score: 1
+        command: |
+          awk '/ejercicio01/','/Fin modificacion/' src/es/unileon/prg/tema7/Apartado030102.java | grep -E 'int\s*\[\]\s*vector\s*=\s*new\s+int\s*\[\s*100\s*\]'
+        timeout: 1
+
+    # -----------------------------
+    # EJERCICIO 02
+    # -----------------------------
+    - name: Apartado030102 - Ejercicio02 - Output
+      id: apartado030102-ejercicio02-output
+      uses: classroom-resources/autograding-io-grader@v1
+      with:
+        test-name: Apartado030102 - Ejercicio02 - Output
+        setup-command: ''
+        max-score: 1
+        command: ant
+        input: |-
+          030102
+          02
+        expected-output: ".*\\{  0, 1, 2, 3, 4, 5, 6, 7, 8, 9, \\}.*"
+        comparison-method: regex
+        timeout: 1
+
+    - name: Apartado030102 - Ejercicio02 - Code
+      id: apartado030102-ejercicio02-code
+      uses: classroom-resources/autograding-command-grader@v1
+      with:
+        test-name: Apartado030102 - Ejercicio02 - Code
+        setup-command: ''
+        max-score: 1
+        command: |
+          awk '/ejercicio02/','/Fin modificacion/' src/es/unileon/prg/tema7/Apartado030102.java | grep -E 'for\s*\(\s*int\s+i\s*=\s*0\s*;\s*i\s*<\s*arrayEnteros\.length'
+        timeout: 1
+
+    # -----------------------------
+    # EJERCICIO 03
+    # -----------------------------
+    - name: Apartado030102 - Ejercicio03 - Output
+      id: apartado030102-ejercicio03-output
+      uses: classroom-resources/autograding-io-grader@v1
+      with:
+        test-name: Apartado030102 - Ejercicio03 - Output
+        setup-command: ''
+        max-score: 1
+        command: ant
+        input: |-
+          030102
+          03
+        expected-output: ".*1\\*8=8\\n.*2\\*8=16\\n.*3\\*8=24\\n.*4\\*8=32\\n.*5\\*8=40\\n.*6\\*8=48\\n.*7\\*8=56\\n.*8\\*8=64\\n.*9\\*8=72\\n.*10\\*8=80\\n.*"
+        comparison-method: regex
+        timeout: 1
+
+    - name: Apartado030102 - Ejercicio03 - Code
+      id: apartado030102-ejercicio03-code
+      uses: classroom-resources/autograding-command-grader@v1
+      with:
+        test-name: Apartado030102 - Ejercicio03 - Code
+        setup-command: ''
+        max-score: 1
+        command: |
+          awk '/ejercicio03/','/Fin modificacion/' src/es/unileon/prg/tema7/Apartado030102.java | grep -E 'int\s*\[\]\s*\[\]\s*matriz\s*=\s*new\s+int\s*\[\s*10\s*\]\s*\[\s*3\s*\]'
+        timeout: 1
+
+    # -----------------------------
+    # EJERCICIO 04
+    # -----------------------------
+    - name: Apartado030102 - Ejercicio04 - Code
+      id: apartado030102-ejercicio04-code
+      uses: classroom-resources/autograding-command-grader@v1
+      with:
+        test-name: Apartado030102 - Ejercicio04 - Code
+        setup-command: ''
+        max-score: 1
+        command: |
+          awk '/ejercicio04/','/Fin modificacion/' src/es/unileon/prg/tema7/Apartado030102.java | grep -E 'int\s*\[\]\s*\[\]\s*tablero'
+        timeout: 1
+
+    # -----------------------------
+    # APARTADO 030201
+    # -----------------------------
+
+    # -----------------------------
+    # EJERCICIO 01
+    # -----------------------------
+    - name: Apartado030201 - Ejercicio01 - Code
+      id: apartado030201-ejercicio01-code
+      uses: classroom-resources/autograding-command-grader@v1
+      with:
+        test-name: Apartado030201 - Ejercicio01 - Code
+        setup-command: ''
+        max-score: 1
+        command: |
+          awk '/ejercicio01/','/Fin modificacion/' src/es/unileon/prg/tema7/Apartado030201.java | grep -E '_personas\s*=\s*new\s+Persona\s*\[\s*NUM_PERSONAS\s*\]'
+        timeout: 1
+
+    # -----------------------------
+    # EJERCICIO 02
+    # -----------------------------
+    - name: Apartado030201 - Ejercicio02 - Output
+      id: apartado030201-ejercicio02-output
+      uses: classroom-resources/autograding-io-grader@v1
+      with:
+        test-name: Apartado030201 - Ejercicio02 - Output
+        setup-command: ''
+        max-score: 1
+        command: ant
+        input: |-
+          030201
+          02
+        expected-output: ".*Pedro.*"
+        comparison-method: regex
+        timeout: 1
+
+    - name: Apartado030201 - Ejercicio02 - Code
+      id: apartado030201-ejercicio02-code
+      uses: classroom-resources/autograding-command-grader@v1
+      with:
+        test-name: Apartado030201 - Ejercicio02 - Code
+        setup-command: ''
+        max-score: 1
+        command: |
+          awk '/ejercicio02/','/Fin modificacion/' src/es/unileon/prg/tema7/Apartado030201.java | grep -E 'obtenerNombre'
+        timeout: 1
+
+    # -----------------------------
+    # EJERCICIO 03
+    # -----------------------------
+    - name: Apartado030201 - Ejercicio03 - Output
+      id: apartado030201-ejercicio03-output
+      uses: classroom-resources/autograding-io-grader@v1
+      with:
+        test-name: Apartado030201 - Ejercicio03 - Output
+        setup-command: ''
+        max-score: 1
+        command: ant
+        input: |-
+          030201
+          03
+        expected-output: ".*Luis.*"
+        comparison-method: regex
+        timeout: 1
+
+    - name: Apartado030201 - Ejercicio03 - Code
+      id: apartado030201-ejercicio03-code
+      uses: classroom-resources/autograding-command-grader@v1
+      with:
+        test-name: Apartado030201 - Ejercicio03 - Code
+        setup-command: ''
+        max-score: 1
+        command: |
+          awk '/ejercicio03/','/Fin modificacion/' src/es/unileon/prg/tema7/Apartado030201.java | grep -E 'Persona\s*\[\]\s*\[\]\s*matriz\s*=\s*\{'
+        timeout: 1
+
+    # -----------------------------
+    # APARTADO 030202
+    # -----------------------------
+
+    # -----------------------------
+    # EJERCICIO 01
+    # -----------------------------
+    - name: Apartado030202 - Ejercicio01 - Output
+      id: apartado030202-ejercicio01-output
+      uses: classroom-resources/autograding-io-grader@v1
+      with:
+        test-name: Apartado030202 - Ejercicio01 - Output
+        setup-command: ''
+        max-score: 1
+        command: ant
+        input: |-
+          030202
+          01
+        expected-output: ".*Copia por referencia.*"
+        comparison-method: regex
+        timeout: 1
+
+    - name: Apartado030202 - Ejercicio01 - Code
+      id: apartado030202-ejercicio01-code
+      uses: classroom-resources/autograding-command-grader@v1
+      with:
+        test-name: Apartado030202 - Ejercicio01 - Code
+        setup-command: ''
+        max-score: 1
+        command: |
+          awk '/ejercicio01/','/Fin modificacion/' src/es/unileon/prg/tema7/Apartado030202.java | grep -E 'EjemploCodigo.*objeto|objeto.*copiarOpcion1'
+        timeout: 1
+
+    # -----------------------------
+    # EJERCICIO 02
+    # -----------------------------
+    - name: Apartado030202 - Ejercicio02 - Output
+      id: apartado030202-ejercicio02-output
+      uses: classroom-resources/autograding-io-grader@v1
+      with:
+        test-name: Apartado030202 - Ejercicio02 - Output
+        setup-command: ''
+        max-score: 1
+        command: ant
+        input: |-
+          030202
+          02
+        expected-output: ".*Copia por valor.*"
+        comparison-method: regex
+        timeout: 1
+
+    - name: Apartado030202 - Ejercicio02 - Code
+      id: apartado030202-ejercicio02-code
+      uses: classroom-resources/autograding-command-grader@v1
+      with:
+        test-name: Apartado030202 - Ejercicio02 - Code
+        setup-command: ''
+        max-score: 1
+        command: |
+          awk '/ejercicio02/','/Fin modificacion/' src/es/unileon/prg/tema7/Apartado030202.java | grep -E 'EjemploCodigo.*objeto|objeto.*copiarOpcion2'
+        timeout: 1
+
+    # -----------------------------
+    # EJERCICIO 03
+    # -----------------------------
+    - name: Apartado030202 - Ejercicio03 - Output
+      id: apartado030202-ejercicio03-output
+      uses: classroom-resources/autograding-io-grader@v1
+      with:
+        test-name: Apartado030202 - Ejercicio03 - Output
+        setup-command: ''
+        max-score: 1
+        command: ant
+        input: |-
+          030202
+          03
+        expected-output: ".*Paso de parametros.*"
+        comparison-method: regex
+        timeout: 1
+
+    - name: Apartado030202 - Ejercicio03 - Code
+      id: apartado030202-ejercicio03-code
+      uses: classroom-resources/autograding-command-grader@v1
+      with:
+        test-name: Apartado030202 - Ejercicio03 - Code
+        setup-command: ''
+        max-score: 1
+        command: |
+          awk '/ejercicio03/','/Fin modificacion/' src/es/unileon/prg/tema7/Apartado030202.java | grep -E 'EjemploCodigo.*objeto|objeto.*pasarParametros'
+        timeout: 1
+
+    # -----------------------------
+    # EJERCICIO 04
+    # -----------------------------
+    - name: Apartado030202 - Ejercicio04 - Output
+      id: apartado030202-ejercicio04-output
+      uses: classroom-resources/autograding-io-grader@v1
+      with:
+        test-name: Apartado030202 - Ejercicio04 - Output
+        setup-command: ''
+        max-score: 1
+        command: ant
+        input: |-
+          030202
+          04
+        expected-output: ".*Paso de parametros erroneo.*"
+        comparison-method: regex
+        timeout: 1
+
+    - name: Apartado030202 - Ejercicio04 - Code
+      id: apartado030202-ejercicio04-code
+      uses: classroom-resources/autograding-command-grader@v1
+      with:
+        test-name: Apartado030202 - Ejercicio04 - Code
+        setup-command: ''
+        max-score: 1
+        command: |
+          awk '/ejercicio04/','/Fin modificacion/' src/es/unileon/prg/tema7/Apartado030202.java | grep -E 'EjemploCodigo.*objeto|objeto.*pasarParametrosErroneo'
+        timeout: 1
+
+    # -----------------------------
+    # EJERCICIO 05
+    # -----------------------------
+    - name: Apartado030202 - Ejercicio05 - Code
+      id: apartado030202-ejercicio05-code
+      uses: classroom-resources/autograding-command-grader@v1
+      with:
+        test-name: Apartado030202 - Ejercicio05 - Code
+        setup-command: ''
+        max-score: 1
+        command: |
+          awk '/ejercicio05/','/Fin modificacion/' src/es/unileon/prg/tema7/Apartado030202.java | grep -E 'new\s+Banco\s*\(|new\s+CuentaBancaria\s*\('
+        timeout: 1
+
+    # -----------------------------
+    # INFORME FINAL
+    # -----------------------------
+    - name: Informe final de pruebas
+      uses: classroom-resources/autograding-grading-reporter@v1
+      env:
+        APARTADO030101-EJERCICIO01-OUTPUT_RESULTS: "${{steps.apartado030101-ejercicio01-output.outputs.result}}"
+        APARTADO030101-EJERCICIO01-CODE_RESULTS: "${{steps.apartado030101-ejercicio01-code.outputs.result}}"
+        APARTADO030101-EJERCICIO02-OUTPUT_RESULTS: "${{steps.apartado030101-ejercicio02-output.outputs.result}}"
+        APARTADO030101-EJERCICIO02-CODE_RESULTS: "${{steps.apartado030101-ejercicio02-code.outputs.result}}"
+        APARTADO030101-EJERCICIO03-OUTPUT_RESULTS: "${{steps.apartado030101-ejercicio03-output.outputs.result}}"
+        APARTADO030101-EJERCICIO03-CODE_RESULTS: "${{steps.apartado030101-ejercicio03-code.outputs.result}}"
+        APARTADO030101-EJERCICIO04-OUTPUT_RESULTS: "${{steps.apartado030101-ejercicio04-output.outputs.result}}"
+        APARTADO030101-EJERCICIO04-CODE_RESULTS: "${{steps.apartado030101-ejercicio04-code.outputs.result}}"
+        APARTADO030101-EJERCICIO05-OUTPUT_RESULTS: "${{steps.apartado030101-ejercicio05-output.outputs.result}}"
+        APARTADO030101-EJERCICIO05-CODE_RESULTS: "${{steps.apartado030101-ejercicio05-code.outputs.result}}"
+        APARTADO030102-EJERCICIO01-CODE_RESULTS: "${{steps.apartado030102-ejercicio01-code.outputs.result}}"
+        APARTADO030102-EJERCICIO02-OUTPUT_RESULTS: "${{steps.apartado030102-ejercicio02-output.outputs.result}}"
+        APARTADO030102-EJERCICIO02-CODE_RESULTS: "${{steps.apartado030102-ejercicio02-code.outputs.result}}"
+        APARTADO030102-EJERCICIO03-OUTPUT_RESULTS: "${{steps.apartado030102-ejercicio03-output.outputs.result}}"
+        APARTADO030102-EJERCICIO03-CODE_RESULTS: "${{steps.apartado030102-ejercicio03-code.outputs.result}}"
+        APARTADO030102-EJERCICIO04-CODE_RESULTS: "${{steps.apartado030102-ejercicio04-code.outputs.result}}"
+        APARTADO030201-EJERCICIO01-CODE_RESULTS: "${{steps.apartado030201-ejercicio01-code.outputs.result}}"
+        APARTADO030201-EJERCICIO02-OUTPUT_RESULTS: "${{steps.apartado030201-ejercicio02-output.outputs.result}}"
+        APARTADO030201-EJERCICIO02-CODE_RESULTS: "${{steps.apartado030201-ejercicio02-code.outputs.result}}"
+        APARTADO030201-EJERCICIO03-OUTPUT_RESULTS: "${{steps.apartado030201-ejercicio03-output.outputs.result}}"
+        APARTADO030201-EJERCICIO03-CODE_RESULTS: "${{steps.apartado030201-ejercicio03-code.outputs.result}}"
+        APARTADO030202-EJERCICIO01-OUTPUT_RESULTS: "${{steps.apartado030202-ejercicio01-output.outputs.result}}"
+        APARTADO030202-EJERCICIO01-CODE_RESULTS: "${{steps.apartado030202-ejercicio01-code.outputs.result}}"
+        APARTADO030202-EJERCICIO02-OUTPUT_RESULTS: "${{steps.apartado030202-ejercicio02-output.outputs.result}}"
+        APARTADO030202-EJERCICIO02-CODE_RESULTS: "${{steps.apartado030202-ejercicio02-code.outputs.result}}"
+        APARTADO030202-EJERCICIO03-OUTPUT_RESULTS: "${{steps.apartado030202-ejercicio03-output.outputs.result}}"
+        APARTADO030202-EJERCICIO03-CODE_RESULTS: "${{steps.apartado030202-ejercicio03-code.outputs.result}}"
+        APARTADO030202-EJERCICIO04-OUTPUT_RESULTS: "${{steps.apartado030202-ejercicio04-output.outputs.result}}"
+        APARTADO030202-EJERCICIO04-CODE_RESULTS: "${{steps.apartado030202-ejercicio04-code.outputs.result}}"
+        APARTADO030202-EJERCICIO05-CODE_RESULTS: "${{steps.apartado030202-ejercicio05-code.outputs.result}}"
+      with:
+        runners: apartado030101-ejercicio01-output,apartado030101-ejercicio01-code,apartado030101-ejercicio02-output,apartado030101-ejercicio02-code,apartado030101-ejercicio03-output,apartado030101-ejercicio03-code,apartado030101-ejercicio04-output,apartado030101-ejercicio04-code,apartado030101-ejercicio05-output,apartado030101-ejercicio05-code,apartado030102-ejercicio01-code,apartado030102-ejercicio02-output,apartado030102-ejercicio02-code,apartado030102-ejercicio03-output,apartado030102-ejercicio03-code,apartado030102-ejercicio04-code,apartado030201-ejercicio01-code,apartado030201-ejercicio02-output,apartado030201-ejercicio02-code,apartado030201-ejercicio03-output,apartado030201-ejercicio03-code,apartado030202-ejercicio01-output,apartado030202-ejercicio01-code,apartado030202-ejercicio02-output,apartado030202-ejercicio02-code,apartado030202-ejercicio03-output,apartado030202-ejercicio03-code,apartado030202-ejercicio04-output,apartado030202-ejercicio04-code,apartado030202-ejercicio05-code
