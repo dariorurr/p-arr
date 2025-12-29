@@ -55,7 +55,7 @@ public class Apartado030102 extends Apartado {
 
 		// Inicio modificacion
 		int[] arrayEnteros = { 0, 1, 2, 3, 4, 5, 6, 7, 8, 9 };
-		System.out.println(" { ");
+		System.out.print(" { ");
 		for (int i = 0; i < arrayEnteros.length; i++) {
 			System.out.print(" " + arrayEnteros[i] + ",");
 		}
