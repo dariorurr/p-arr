@@ -77,7 +77,7 @@ public class Apartado030101 extends Apartado {
 		_otraMatriz = new String[3];
 		_otraMatriz[0] = "Practica ";
 		_otraMatriz[1] = "de ";
-		_otraMatriz[2] = "Matrices ";
+		_otraMatriz[2] = "matrices ";
 
 		String[] temporal = _otraMatriz;
 		// Fin modificacion
@@ -100,6 +100,11 @@ public class Apartado030101 extends Apartado {
 		ejercicio03();
 
 		// Inicio modificacion
+		_tablaCadenas = new String[3][];
+		_tablaCadenas[0] = new String[1];
+
+
+		_tablaCadenas[1] = _otraMatriz;
 		// Fin modificacion
 
 		System.out.println("_tablaCadenas    => " + _tablaCadenas);
