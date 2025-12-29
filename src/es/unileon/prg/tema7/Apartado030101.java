@@ -77,7 +77,7 @@ public class Apartado030101 extends Apartado {
 		_otraMatriz = new String[3];
 		_otraMatriz[0] = "Practica ";
 		_otraMatriz[1] = "de ";
-		_otraMatriz[2] = "matrices ";
+		_otraMatriz[2] = "matrices";
 
 		String[] temporal = _otraMatriz;
 		// Fin modificacion
