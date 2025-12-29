@@ -30,8 +30,11 @@ public class Apartado030101 extends Apartado {
 	 */
 	public void ejercicio01() {
 		// Inicio modificacion
+		String[] onMemoryString = new String[1];
+		onMemoryString[0] = "Dato";
+		_matrizCadenas = onMemoryString;
 		// Fin modificacion
-
+		_matrizCadenas = new String[1];
 		System.out.println("_matrizCadenas => " + _matrizCadenas);
 		System.out.println("_matrizCadenas[0] => " + _matrizCadenas[0]);
 	}
@@ -46,6 +49,8 @@ public class Apartado030101 extends Apartado {
 		ejercicio01();
 
 		// Inicio modificacion
+		_matrizCadenas = new String[4];
+		_matrizCadenas[0] = "Hola";
 		// Fin modificacion
 
 		System.out.println("_matrizCadenas => " + _matrizCadenas);
