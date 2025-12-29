@@ -29,6 +29,12 @@ public class Apartado030102 extends Apartado {
 		cabecera("01", "Generar vector con los 100 primeros numeros pares");
 
 		// Inicio modificacion
+		int[] vectorPares = new int[99];
+		int lastIndex = 99;
+		for(int i = 0; i < vectorPares.length; i++){
+		vectorPares[--lastIndex] = lastIndex * 2;
+		System.out.println("Vector["+ lastIndex + "] => " + vectorPares[lastIndex]);
+		}
 		// Fin modificacion
 	}
 
@@ -50,7 +56,7 @@ public class Apartado030102 extends Apartado {
 		// Inicio modificacion
 		int[] arrayEnteros = { 0, 1, 2, 3, 4, 5, 6, 7, 8, 9 };
 		System.out.println(" { ");
-		for (int i = 1; i <= arrayEnteros.length; i++) {
+		for (int i = 0; i < arrayEnteros.length; i++) {
 			System.out.print(" " + arrayEnteros[i] + ",");
 		}
 		System.out.println(" } ");

@@ -1,10 +1,21 @@
 Practica P-ARR
 
-Alumno:
+Alumno: Darío Rúa
 
-Horas dedicadas:
+Horas dedicadas: Demasiadas
 
-Problemas surgidos al realizar la practica:
+Problemas surgidos al realizar la practica: Comprensión de los Arrays
 
 Respuestas a la preguntas:
+
+*
+
+=============================
+APARTADO 030102 EJERCICIO 02
+=============================
+El integer i es = a 0 en vez de a uno ya que si empezara en uno la posicion vector[0] se saltaría,
+además he quitado el = del <= arrayEnteros.length porque sino intenta escribir en el vector[10] y daría
+la exception IndexOutOfBounds ya que esta fuera del array.
+
+*
 
