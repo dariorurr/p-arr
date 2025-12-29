@@ -71,8 +71,6 @@ public class Apartado030101 extends Apartado {
 		ejercicio02();
 
 		// Inicio modificacion
-		_matrizCadenas = new String[4];
-		_matrizCadenas[0] = "Hola";
 
 		_otraMatriz = new String[3];
 		_otraMatriz[0] = "Practica ";
@@ -101,7 +99,10 @@ public class Apartado030101 extends Apartado {
 
 		// Inicio modificacion
 		_tablaCadenas = new String[3][];
-		_tablaCadenas[0] = new String[1];
+
+		_tablaCadenas[0] = _matrizCadenas;
+		_tablaCadenas[1] = _otraMatriz;
+		_tablaCadenas[2] = null;
 
 
 		_tablaCadenas[1] = _otraMatriz;
@@ -123,6 +124,8 @@ public class Apartado030101 extends Apartado {
 		ejercicio04();
 
 		// Inicio modificacion
+		_matrizCadenas[0] = "Adios";
+		_otraMatriz[0] = "Prueba";
 		// Fin modificacion
 
 		System.out.println("_tablaCadenas[0][0] => " + _tablaCadenas[0][0]);
