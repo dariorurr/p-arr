@@ -30,9 +30,8 @@ public class Apartado030101 extends Apartado {
 	 */
 	public void ejercicio01() {
 		// Inicio modificacion
-		String[] onMemoryString = new String[1];
-		onMemoryString[0] = "Dato";
-		_matrizCadenas = onMemoryString;
+		_otraMatriz = null;
+		_tablaCadenas = null;
 		// Fin modificacion
 		_matrizCadenas = new String[1];
 		System.out.println("_matrizCadenas => " + _matrizCadenas);
@@ -49,6 +48,8 @@ public class Apartado030101 extends Apartado {
 		ejercicio01();
 
 		// Inicio modificacion
+		_otraMatriz = null;
+		_tablaCadenas = null;
 		_matrizCadenas = new String[4];
 		_matrizCadenas[0] = "Hola";
 		// Fin modificacion
@@ -70,6 +71,15 @@ public class Apartado030101 extends Apartado {
 		ejercicio02();
 
 		// Inicio modificacion
+		_matrizCadenas = new String[4];
+		_matrizCadenas[0] = "Hola";
+
+		_otraMatriz = new String[3];
+		_otraMatriz[0] = "Practica ";
+		_otraMatriz[1] = "de ";
+		_otraMatriz[2] = "Matrices ";
+
+		String[] temporal = _otraMatriz;
 		// Fin modificacion
 
 		System.out.println("_otraMatriz => " + _otraMatriz);
@@ -77,7 +87,7 @@ public class Apartado030101 extends Apartado {
 		System.out.println("_otraMatriz[1] =>" + _otraMatriz[1]);
 		System.out.println("_otraMatriz[2] =>" + _otraMatriz[2]);
 		// DESCOMENTAR
-		// System.out.println("temporal => " + temporal);
+		System.out.println("temporal => " + temporal);
 	}
 
 	/**
