@@ -30,3 +30,30 @@ El resultado de esto es que si modificamos los datos de una, la otra también ca
 
 *
 
+=============================
+APARTADO 030202 EJERCICIO 02
+=============================
+En la copia por valor se crea un nuevo array en una posición de memoria distinta y se duplican los datos
+uno a uno. Al ejecutarlo, vemos que las referencias (los códigos con @) son diferentes desde el principio.
+Por eso, cualquier cambio que hagamos en la copia no afecta al original: son dos objetos totalmente
+independientes.
+
+*
+
+=============================
+APARTADO 030202 EJERCICIO 03
+=============================
+En Java, cuando pasamos un array a un método, se pasa la dirección de memoria por valor.
+Esto significa que el método recibe una copia de la "llave" para entrar al mismo objeto.
+Por eso, si el método modifica el contenido del array (por ejemplo, cambiando un nombre),
+el cambio sí se nota en el programa principal, ya que ambos están actuando sobre la misma posición de memoria.
+
+*
+
+=============================
+APARTADO 030202 EJERCICIO 04
+=============================
+En este caso el resultado es "erróneo" porque el método intenta crear un objeto nuevo (usando 'new')
+dentro del método. Al hacer esto, la variable local del método empieza a apuntar a una dirección de
+memoria nueva y pierde la conexión con el array original. Por eso, aunque el método cambie cosas,
+el array original fuera del método no se entera y se queda como estaba.
