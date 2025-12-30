@@ -20,3 +20,13 @@ para que pasara el test.
 
 *
 
+=============================
+APARTADO 030202 EJERCICIO 01
+=============================
+Los códigos que aparecen (como @5b799640) son las direcciones de memoria (referencias) donde Java guarda cada objeto Persona.
+En la ejecución salen números distintos porque al principio cada posición del array apunta a un objeto diferente e independiente en la memoria.
+La "copia por referencia" significa que si igualamos dos variables (ej: p1 = p2), ambas pasan a tener la misma dirección de memoria. 
+El resultado de esto es que si modificamos los datos de una, la otra también cambia automáticamente porque en realidad las dos están mirando al mismo objeto físico.
+
+*
+

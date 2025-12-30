@@ -74,22 +74,22 @@ public class Apartado030102 extends Apartado {
 		cabecera("03", "Tabla de multiplicar del ocho");
 
 		// Inicio modificacion
-		int[][] arrayTablaOcho = new int[11][3];
+		int[][] matriz = new int[11][3];
 
 		// FORMATO DE TABLA
 
 		// RELLENO DE MATRIZ
 		int multiplier = 8;
 
-		for (int i = 1; i < arrayTablaOcho.length; i++){
-			arrayTablaOcho[i][0] = i;
+		for (int i = 1; i < matriz.length; i++){
+			matriz[i][0] = i;
 
-			arrayTablaOcho[i][1] = multiplier;
-			arrayTablaOcho[i][2] = multiplier * i;
+			matriz[i][1] = multiplier;
+			matriz[i][2] = multiplier * i;
 		}
 		// PRINT RESULTADO
-		for (int i = 1; i < arrayTablaOcho.length; i++){
-			System.out.println(i + "*" + multiplier + "=" + arrayTablaOcho[i][2]);
+		for (int i = 1; i < matriz.length; i++){
+			System.out.println(i + "*" + multiplier + "=" + matriz[i][2]);
 		}
 		// Fin modificacion
 	}
@@ -110,12 +110,12 @@ public class Apartado030102 extends Apartado {
 		int rowCount = 5;
 		int pos = 0;
 		int result = 0;
-		int[][] arrayLotto = new int[rowCount][colCount];
+		int[][] tablero = new int[rowCount][colCount];
 
 		// Relleno del array
 		for (int i = 0; i < rowCount; i++){
 			while(pos < colCount){
-				arrayLotto[i][pos] = result++;
+				tablero[i][pos] = result++;
 				pos++;
 			}
 			pos = 0;
@@ -129,7 +129,7 @@ public class Apartado030102 extends Apartado {
 
 			for (int x = 0; x < rowCount; x++){
 				while(pos < colCount){
-					System.out.printf(format, arrayLotto[x][pos]);
+					System.out.printf(format, tablero[x][pos]);
 					pos++;
 				}
 				System.out.println("");

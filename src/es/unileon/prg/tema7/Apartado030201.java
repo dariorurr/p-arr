@@ -38,7 +38,7 @@ public class Apartado030201 extends Apartado {
 		cabecera("01", "Crear vector de tipos no basicos");
 
 		// Inicio modificacion
-		_personas = new Persona[10];
+		_personas = new Persona[NUM_PERSONAS];
 		_personas[0] = new Persona("Pedro", "913779900");
 		_personas[1] = new Persona(null, null);
 		_personas[2] = new Persona(null, null);
@@ -89,13 +89,14 @@ public class Apartado030201 extends Apartado {
 		cabecera("03", "Crear y mostrar contenido de matriz de tipos no basicos");
 
 		// Inicio modificacion
-		Persona[][] _personasTable = new Persona[2][2];
-		_personasTable[0][0] = new Persona("Luis", "629674532");
-		_personasTable[1][1] = new Persona("Pepe", "913778800");
+	Persona[][] matriz = {
+        { new Persona("Luis", "629674532"), null },
+        { null, new Persona("Pepe", "913778800") }
+    };
 
-		System.out.println(_personasTable[0][0].obtenerNombre());
-		System.out.println(_personasTable[1][1].obtenerNombre());
-		// Fin modificacion
+    System.out.println(matriz[0][0].obtenerNombre());
+    System.out.println(matriz[1][1].obtenerNombre());
+    // Fin modificacion
 	}
 
 }
