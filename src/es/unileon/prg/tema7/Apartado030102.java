@@ -77,30 +77,19 @@ public class Apartado030102 extends Apartado {
 		int[][] arrayTablaOcho = new int[11][3];
 
 		// FORMATO DE TABLA
-		String formato = "[ %2d ] ";
 
 		// RELLENO DE MATRIZ
 		int multiplier = 8;
 
 		for (int i = 1; i < arrayTablaOcho.length; i++){
-			System.out.printf(formato, i);
 			arrayTablaOcho[i][0] = i;
 
 			arrayTablaOcho[i][1] = multiplier;
 			arrayTablaOcho[i][2] = multiplier * i;
-
 		}
-		
-		System.out.println("");
-		// PRINT MULTIPLICADOR
-		for (int i = 1; i < arrayTablaOcho.length; i++){
-			System.out.printf(formato, multiplier);
-		}
-		
-		System.out.println("");
 		// PRINT RESULTADO
 		for (int i = 1; i < arrayTablaOcho.length; i++){
-			System.out.printf(formato, arrayTablaOcho[i][2]);
+			System.out.println(i + "*" + multiplier + "=" + arrayTablaOcho[i][2]);
 		}
 		// Fin modificacion
 	}
