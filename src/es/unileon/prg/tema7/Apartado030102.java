@@ -29,7 +29,7 @@ public class Apartado030102 extends Apartado {
 		cabecera("01", "Generar vector con los 100 primeros numeros pares");
 
 		// Inicio modificacion
-		int[] vectorPares = new int[99];
+		int[] vectorPares = new int[100];
 		int lastIndex = 99;
 		for(int i = 0; i < vectorPares.length; i++){
 		vectorPares[--lastIndex] = lastIndex * 2;
@@ -126,7 +126,7 @@ public class Apartado030102 extends Apartado {
 		String format = "[ %2d ] ";
 		for (int i = 0; i < 3; i++) {
 			System.out.println("Apuesta: " + (i + 1));
-			
+
 			for (int x = 0; x < rowCount; x++){
 				while(pos < colCount){
 					System.out.printf(format, arrayLotto[x][pos]);
