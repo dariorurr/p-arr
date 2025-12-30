@@ -74,7 +74,7 @@ public class Apartado030102 extends Apartado {
 		cabecera("03", "Tabla de multiplicar del ocho");
 
 		// Inicio modificacion
-		int[][] matriz = new int[11][3];
+		int[][] matriz = new int[10][3];
 
 		// FORMATO DE TABLA
 
