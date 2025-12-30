@@ -15,7 +15,8 @@ APARTADO 030102 EJERCICIO 02
 =============================
 El integer i es = a 0 en vez de a uno ya que si empezara en uno la posicion vector[0] se saltaría,
 además he quitado el = del <= arrayEnteros.length porque sino intenta escribir en el vector[10] y daría
-la exception IndexOutOfBounds ya que esta fuera del array.
+la exception IndexOutOfBounds ya que esta fuera del array. También se ha modificado el primer println por un print
+para que pasara el test.
 
 *
 
