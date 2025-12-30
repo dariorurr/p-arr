@@ -104,6 +104,40 @@ public class Apartado030102 extends Apartado {
 		cabecera("04", "BonoLotoADA");
 
 		// Inicio modificacion
+		
+		// Cant. filas y columnas
+		int colCount = 10;
+		int rowCount = 5;
+		int pos = 0;
+		int result = 0;
+		int[][] arrayLotto = new int[rowCount][colCount];
+
+		// Relleno del array
+		for (int i = 0; i < rowCount; i++){
+			while(pos < colCount){
+				arrayLotto[i][pos] = result++;
+				pos++;
+			}
+			pos = 0;
+		}
+
+
+		// PRINT DEL ARRAY
+		String format = "[ %2d ] ";
+		for (int i = 0; i < 3; i++) {
+			System.out.println("Apuesta: " + (i + 1));
+			
+			for (int x = 0; x < rowCount; x++){
+				while(pos < colCount){
+					System.out.printf(format, arrayLotto[x][pos]);
+					pos++;
+				}
+				System.out.println("");
+				pos = 0;
+			}
+
+		System.out.println("");
+	}
 		// Fin modificacion
 
 	}
