@@ -81,15 +81,15 @@ public class Apartado030102 extends Apartado {
 		// RELLENO DE MATRIZ
 		int multiplier = 8;
 
-		for (int i = 1; i < matriz.length; i++){
-			matriz[i][0] = i;
+		for (int i = 0; i < matriz.length; i++){
+			matriz[i][0] = i + 1;
 
 			matriz[i][1] = multiplier;
-			matriz[i][2] = multiplier * i;
+			matriz[i][2] = multiplier * matriz[i][0];
 		}
 		// PRINT RESULTADO
-		for (int i = 1; i < matriz.length; i++){
-			System.out.println(i + "*" + multiplier + "=" + matriz[i][2]);
+		for (int i = 0; i < matriz.length; i++){
+			System.out.println((i+1) + "*" + multiplier + "=" + matriz[i][2]);
 		}
 		// Fin modificacion
 	}
