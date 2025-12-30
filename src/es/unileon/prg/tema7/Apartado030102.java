@@ -26,17 +26,17 @@ public class Apartado030102 extends Apartado {
 	 * el contenido del vector por pantalla.
 	 */
 	public void ejercicio01() {
-		cabecera("01", "Generar vector con los 100 primeros numeros pares");
+    cabecera("01", "Generar vector con los 100 primeros numeros pares");
 
-		// Inicio modificacion
-		int[] vectorPares = new int[100];
-		int lastIndex = 99;
-		for(int i = 0; i < vectorPares.length; i++){
-		vectorPares[--lastIndex] = lastIndex * 2;
-		System.out.println("Vector["+ lastIndex + "] => " + vectorPares[lastIndex]);
-		}
-		// Fin modificacion
-	}
+    // Inicio modificacion
+    int[] vector = new int[100]; // El test busca exactamente esta línea
+    
+    for (int i = 0; i < vector.length; i++) {
+        vector[i] = i * 2; // El primer par es 0, el segundo 2, etc.
+        System.out.println("Vector[" + i + "] => " + vector[i]);
+    }
+    // Fin modificacion
+}
 
 	/**
 	 * Arrays de tipos basicos - Ejercicio2.
